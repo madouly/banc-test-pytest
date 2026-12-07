@@ -3,16 +3,32 @@ import os
 import subprocess
 
 # CHEMINS DES FICHIERS
-SCRIPT = "/home/lyoka/banc/services/allumage_capteur.sh"
+
+# Emplacement du fichier Python
+FICHIER_TEST = os.path.abspath(__file__)
+
+# Dossier qui contient le fichier Python
+DOSSIER_TESTS = os.path.dirname(FICHIER_TEST)
+
+# Dossier principal du banc de test
+DOSSIER_BANC = os.path.dirname(DOSSIER_TESTS)
+
+# Dossier des journaux
+DOSSIER_LOGS = os.path.join(DOSSIER_BANC, "logs")
+
+# Script Shell à tester
+SCRIPT = os.path.join(DOSSIER_BANC, "services", "allumage_capteur.sh")
 
 # Chemins des logs - un log par test
-LOG_STATUS = "/home/lyoka/banc/logs/test_status_apres_start.log"
-LOG_BIDULE = "/home/lyoka/banc/logs/test_bidule_retourne_1.log"
-LOG_START = "/home/lyoka/banc/logs/test_start_retourne_0.log"
+LOG_STATUS = os.path.join(DOSSIER_LOGS, "test_status_apres_start.log")
+LOG_BIDULE = os.path.join(DOSSIER_LOGS, "test_bidule_retourne_1.log")
+LOG_START = os.path.join(DOSSIER_LOGS, "test_start_retourne_0.log")
 
 
 # 1. PREPARATION DU JOURNAL
 def preparer_log(fichier_log):
+
+    os.makedirs(DOSSIER_LOGS, exist_ok=True)
 
     if os.path.exists(fichier_log):
         os.remove(fichier_log)
