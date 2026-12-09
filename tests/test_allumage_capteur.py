@@ -88,7 +88,7 @@ def test_bidule_retourne_1():
 
     resultat = executer_commande("bidule", LOG_BIDULE)
 
-    assert resultat.returncode == 0
+    assert resultat.returncode == 1
     assert resultat.stdout.strip() == "usage: allumage_capteur.sh start, stop ou status"
 
 
